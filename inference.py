@@ -38,7 +38,7 @@ from threadpoolctl import threadpool_limits
 from features import extract_blocks, read_image, stack
 
 MODEL_PATH = Path(__file__).resolve().parent / "model.zip"
-VALID_CLASSES = np.arange(5)
+VALID_CLASSES = np.arange(7)
 # Class given to an image that cannot be decoded: the most frequent training class
 # (1 = 2220 of 6960 images), so one bad file costs one row instead of the whole CSV.
 FALLBACK_CLASS = 1
@@ -179,7 +179,7 @@ class Member:
             class_weight="balanced" if self.balanced_calibration else None)
         self.calibrator.fit(scores, y[calibration_indices])
         self.classes_ = self.calibrator.classes_
-        expected = np.arange(3 if self.model_id == "SP" else 5)
+        expected = np.arange(3 if self.model_id == "SP" else 7)
         if not np.array_equal(self.classes_, expected):
             raise ValueError("Missing classes in calibration data")
         # Pre-refit scores of the calibration rows: train.py feeds them to the digit arbiter,
@@ -198,7 +198,7 @@ class Member:
                 svm_decision_function(self.estimator, X))
         else:
             probabilities = self.estimator.predict_proba(X)
-        result = np.zeros((len(X), 5), dtype=np.float64)
+        result = np.zeros((len(X), 7), dtype=np.float64)
         result[:, self.classes_.astype(int)] = probabilities
         return result
 
@@ -347,7 +347,7 @@ def validate_predictions(predictions, count):
     values = np.asarray(predictions)
     if (values.shape != (count,) or not np.issubdtype(values.dtype, np.integer)
             or not np.isin(values, VALID_CLASSES).all()):
-        raise ValueError("Expected integer class labels 0 through 4")
+        raise ValueError("Expected integer class labels 0 through 6")
     return values.astype(np.int64, copy=False)
 
 

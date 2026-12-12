@@ -18,8 +18,8 @@ import numpy as np
 
 from inference import image_blocks
 
-CORRUPT_COPIES = {0: 6, 1: 2, 2: 2, 3: 2, 4: 2}  # per source image, by class
-JITTER_COPIES = {0: 10, 1: 2, 2: 2, 3: 2, 4: 2}
+CORRUPT_COPIES = {0: 6, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 4}  # per source image, by class
+JITTER_COPIES = {0: 10, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 4}
 MILD_JITTER_CLASSES = (0,)  # classes whose jitter copies use `jitter` instead of `broad`
 
 

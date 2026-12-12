@@ -23,8 +23,8 @@ def main(images_dir, predictions_csv, expected_csv=None):
             errors.append(f"bad row {row}")
             continue
         name, label = row
-        if label not in {"0", "1", "2", "3", "4"}:
-            errors.append(f"{name}: class {label!r} is not an integer 0-4")
+        if label not in {"0", "1", "2", "3", "4", "5", "6"}:
+            errors.append(f"{name}: class {label!r} is not an integer 0-6")
         predicted[name] = label
     missing = sorted(set(images) - set(predicted))
     extra = sorted(set(predicted) - set(images))

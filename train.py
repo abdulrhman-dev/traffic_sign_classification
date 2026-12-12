@@ -89,7 +89,7 @@ def load_dataset(directory):
     Returns (images, labels, paths, track groups, pixel hashes)."""
     directory = Path(directory)
     images, labels, paths, tracks, hashes = [], [], [], [], []
-    for label in range(5):
+    for label in range(7):
         folder = directory / str(label)
         if not folder.is_dir():
             raise NotADirectoryError(folder)
@@ -267,7 +267,7 @@ def calibration_ensemble(members, rows):
     for model_id, member in members.items():
         cal_rows, scores = member._calibration
         position = {int(row): i for i, row in enumerate(cal_rows)}
-        out = np.zeros((len(rows), 5))
+        out = np.zeros((len(rows), 7))
         out[:, member.classes_.astype(int)] = member.calibrator.predict_proba(
             scores[[position[int(row)] for row in rows]])
         per_member[model_id] = out
@@ -339,15 +339,15 @@ def restrict(augmented, digit, groups, rows):
 def evaluate_predictions(predictions, labels, title):
     """Print accuracy, macro/weighted F1, the per-class report and the confusion matrix."""
     metrics = {"accuracy": float(accuracy_score(labels, predictions)),
-               "macro_f1": float(f1_score(labels, predictions, labels=np.arange(5),
+               "macro_f1": float(f1_score(labels, predictions, labels=np.arange(7),
                                           average="macro", zero_division=0)),
                "weighted_f1": float(f1_score(labels, predictions, average="weighted",
                                              zero_division=0))}
     print(f"\n{title}: {metrics}", flush=True)
-    print(classification_report(labels, predictions, labels=np.arange(5), digits=4,
+    print(classification_report(labels, predictions, labels=np.arange(7), digits=4,
                                 zero_division=0))
     print("Confusion matrix (rows=true, columns=predicted):\n",
-          confusion_matrix(labels, predictions, labels=np.arange(5)))
+          confusion_matrix(labels, predictions, labels=np.arange(7)))
     return metrics
 
 
